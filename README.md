@@ -1,52 +1,42 @@
 # jamesaworo.com
 
-This is my personal blog website that I built using Angular, Netlify Edge Functions, MongoDB, and TypeScript.
-**Note:** The domain name has recently been changed from `jamesaworo.com` to `jamesaworo.me`.
+James Aworo's personal website, portfolio, and blog. It is built with Astro and Tailwind CSS and outputs a fully static site.
 
-The website is deployed on Netlify and the blog content is hosted on Hashnode.
+## Local development
 
-## Features
+Requirements: a current Node.js LTS release and npm.
 
--   Responsive design
--   Dynamic content fetching from Hashnode
--   Serverless functions for backend logic
--   MongoDB database for storing projects and bookmarks
--   Custom domain and SSL certificate
-
-## Tools
-
-The following tools were used to build this project:
-
-[![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.io/)
-[![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
-[![Netlify Edge Functions](https://img.shields.io/badge/Netlify_Edge_Functions-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/products/edge/functions/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Hashnode](https://img.shields.io/badge/Hashnode-2962FF?style=for-the-badge&logo=hashnode&logoColor=white)](https://hashnode.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-
-## Installation
-
-To run this project locally, you need to have Node.js, Angular CLI, and Netlify CLI installed on your machine.
-
-1. Clone this repository using
-   `git clone https://github.com/jamesawo/jamesaworo.com.git`.
-2. Navigate to the project folder using  
-   `cd jamesaworo.com`.
-3. Install the dependencies using  
-   `npm install`.
-4. Create a `.env` file in the root directory and add the following variables:
-
-```
-MONGODB_URL=
-MONGODB_NAME=
+```bash
+npm install
+npm start
 ```
 
-5. Run the development server using  
-   `netlify dev`.
-6. Open your browser and go to  
-   `http://localhost:8888`.
+Open `http://localhost:4321`.
 
-## License
+## Commands
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+npm start      # start the local development server
+npm run build  # type-check and create the production build
+npm run preview
+npm run check
+```
+
+## Content
+
+- Blog posts: `src/content/blog/*.md`
+- Projects: `src/content/projects/*.md`
+- Bookmarks and certificates: `src/assets/json/`
+
+Blog posts with `published: false` are drafts and are excluded from the site and RSS feed. Published posts with a future `publishedAt` date also remain hidden until the site builds on or after that date.
+
+Posts can optionally include a local or remote cover image:
+
+```yaml
+coverImage: /images/blog/cover.jpg
+coverAlt: A descriptive explanation of the cover image
+```
+
+Local cover images belong in `public/images/blog/`. HTTPS bucket or CDN URLs can be used directly instead.
+
+The production output is written to `dist/` and can be deployed to any static hosting provider.

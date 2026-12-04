@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+import { isPublishedPost } from '../../utils/posts';
+
+const posts = (await getCollection('blog', isPublishedPost)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+---
+
+<BaseLayout title="Blog" description="Writing by James Aworo about software engineering and building products.">
+  <section class="page">
+    <h1 class="page-heading">Blog</h1>
+    <p class="lead">Notes on software engineering, architecture, and building useful products.</p>
+    {posts.length > 0 ? (
+      <div class="stack">
+        {posts.map(({ id, data }) => (
+          <article>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400"><time datetime={data.publishedAt.toISOString()}>{data.publishedAt.toLocaleDateString('en', { dateStyle: 'long' })}</time></p>
+            <h2 class="mt-1 text-xl font-bold"><a class="hover:underline" href={`/blog/${id}`}>{data.title}</a></h2>
+            <p class="mt-2 text-neutral-600 dark:text-neutral-300">{data.description}</p>
+            <div class="mt-3 flex flex-wrap gap-2">{data.tags.map((tag) => <Tag text={tag} />)}</div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="mt-12 text-neutral-600 dark:text-neutral-300">No posts published yet.</p>
+    )}
+  </section>
+</BaseLayout>

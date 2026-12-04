@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tag from '../components/Tag.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+
+  const dateDifference = b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf();
+  return dateDifference || a.data.title.localeCompare(b.data.title);
+});
+---
+
+<BaseLayout title="Projects" description="Selected software projects by James Aworo.">
+  <section class="page">
+    <h1 class="page-heading">Projects</h1>
+    <p class="lead">Selected projects across web, mobile, and developer tooling. Explore more of my work on <a class="underline" href="https://github.com/jamesawo" target="_blank" rel="noreferrer">GitHub</a>.</p>
+
+    <div class="stack">
+      {projects.map(({ data }) => (
+        <article class="card">
+          <h2 class="text-2xl font-bold">
+            {data.demoEnabled && data.demoUrl ? <a class="hover:underline" href={data.demoUrl} target="_blank" rel="noreferrer">{data.title}</a> : data.title}
+          </h2>
+          {data.screenshots[0] && <img class="mt-6 aspect-video w-full rounded-lg border border-neutral-200 object-cover object-top dark:border-neutral-700" src={data.screenshots[0]} alt={`${data.title} application screenshot`} loading="lazy" />}
+          <p class="mt-6">{data.description}</p>
+          {data.features.length > 0 && (
+            <div class="mt-5">
+              <h3 class="font-bold">Features</h3>
+              <ul class="mt-2 list-inside list-disc space-y-1">
+                {data.features.map((feature) => <li>{feature}</li>)}
+              </ul>
+            </div>
+          )}
+          <div class="mt-5 flex flex-wrap gap-2">{data.tools.map((tool) => <Tag text={tool} />)}</div>
+          <div class="mt-6 flex flex-wrap gap-5 text-sm font-bold">
+            {data.demoEnabled && data.demoUrl && <a class="underline" href={data.demoUrl} target="_blank" rel="noreferrer">Live demo</a>}
+            {data.sourceUrl && <a class="underline" href={data.sourceUrl} target="_blank" rel="noreferrer">View source code</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
