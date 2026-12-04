@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://jamesaworo.me',
+  site: 'https://jamesaworo.com',
   output: 'static',
   integrations: [sitemap()],
   vite: {
