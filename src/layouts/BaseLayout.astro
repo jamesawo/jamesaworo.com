@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'James Aworo — Software Engineer',
+  description = 'Personal website of James Aworo, a backend-focused full-stack software engineer.'
+} = Astro.props;
+const pageTitle = title === 'James Aworo — Software Engineer' ? title : `${title} | James Aworo`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+    <link rel="alternate" type="application/rss+xml" title="James Aworo" href="/rss.xml" />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
+    </script>
+  </head>
+  <body>
+    <div class="shell min-h-screen flex flex-col">
+      <Header />
+      <main class="grow"><slot /></main>
+      <Footer />
+    </div>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const updateLabel = () => {
+        if (!themeButton) return;
+        const dark = document.documentElement.classList.contains('dark');
+        themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+      };
+      themeButton?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        updateLabel();
+      });
+      updateLabel();
+    </script>
+  </body>
+</html>

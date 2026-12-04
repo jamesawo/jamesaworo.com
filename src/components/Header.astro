@@ -1,0 +1,28 @@
+---
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/blog', label: 'blog' },
+  { href: '/projects', label: 'projects' },
+  { href: '/bookmarks', label: 'bookmarks' }
+];
+---
+
+<header class="py-10">
+  <nav class="flex flex-wrap items-center justify-between gap-5" aria-label="Primary navigation">
+    <a class="nav-link text-lg font-bold" href="/" aria-current={pathname === '/' ? 'page' : undefined}>James.</a>
+    <div class="flex items-center gap-5 sm:gap-6">
+      {links.map(({ href, label }) => (
+        <a class="nav-link" href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
+      ))}
+      <button data-theme-toggle class="cursor-pointer text-slate-700 dark:text-yellow-300" type="button" aria-label="Switch to dark theme">
+        <svg data-theme-icon="moon" class="size-6 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg data-theme-icon="sun" class="hidden size-6 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
