@@ -22,6 +22,8 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "picomatch": "^2.3.2"
+    "anymatch": {
+      "picomatch": "^2.3.2"
+    }
   }
 }
