@@ -1,7 +1,7 @@
 ---
 title: Why I Believe Engineers Should Write
 description: How I started blogging, what motivated me, and the lessons I learned along the way.
-publishedAt: 2026-12-03
+publishedAt: 2023-07-15
 tags: [blogging, writing]
 published: true
 ---

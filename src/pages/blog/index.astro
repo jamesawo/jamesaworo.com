@@ -17,7 +17,7 @@ const posts = (await getCollection('blog', isPublishedPost)).sort(
       <div class="stack">
         {posts.map(({ id, data }) => (
           <article>
-            <p class="text-sm text-neutral-500 dark:text-neutral-400"><time datetime={data.publishedAt.toISOString()}>{data.publishedAt.toLocaleDateString('en', { dateStyle: 'long' })}</time></p>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400"><time datetime={data.publishedAt.toISOString()}>{data.publishedAt.toLocaleDateString('en', { month: 'long', year: 'numeric' })}</time></p>
             <h2 class="mt-1 text-xl font-bold"><a class="hover:underline" href={`/blog/${id}`}>{data.title}</a></h2>
             <p class="mt-2 text-neutral-600 dark:text-neutral-300">{data.description}</p>
             <div class="mt-3 flex flex-wrap gap-2">{data.tags.map((tag) => <Tag text={tag} />)}</div>
