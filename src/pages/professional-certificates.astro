@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import certificates from '../assets/json/certs.json';
+
+const groups = [
+  { title: 'Professional Certifications', items: certificates.certifications },
+  { title: 'Specializations', items: certificates.specialization },
+  { title: 'Courses and Certificates', items: certificates.courses }
+];
+---
+
+<BaseLayout title="Personal Development" description="Professional certifications and continuing education completed by James Aworo.">
+  <section class="page">
+    <h1 class="page-heading">Personal Development</h1>
+    <p class="lead">A record of professional certifications, specializations, and continued learning.</p>
+    <div class="stack gap-12">
+      {groups.map((group) => (
+        <section>
+          <h2 class="text-xl font-bold">{group.title}</h2>
+          <ul class="mt-5 grid gap-6">
+            {group.items.map((certificate) => (
+              <li>
+                <a class="font-semibold hover:underline" href={certificate.verificationUrl} target="_blank" rel="noreferrer">{certificate.title}</a>
+                <p class="text-sm text-neutral-600 dark:text-neutral-300">{certificate.organization.name} · {certificate.date}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
