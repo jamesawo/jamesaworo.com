@@ -36,6 +36,10 @@ body {
 a { color: inherit; text-underline-offset: 0.2em; }
 a:hover { color: var(--accent); }
 .nav-link[aria-current='page'] { color: var(--accent); }
+.theme-icon { display: none; }
+:root[data-theme='system'] [data-theme-icon='system'],
+:root[data-theme='light'] [data-theme-icon='light'],
+:root[data-theme='dark'] [data-theme-icon='dark'] { display: block; }
 .shell { width: min(100% - 2rem, 56rem); margin-inline: auto; }
 .page { padding: 4rem 0 7rem; }
 .page-heading { font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.2; }
