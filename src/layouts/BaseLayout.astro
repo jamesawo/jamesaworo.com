@@ -25,11 +25,7 @@ const pageTitle = title === 'James Aworo — Software Engineer' ? title : `${tit
     <link rel="icon" type="image/png" href="/favicon-32x32.png" />
     <link rel="alternate" type="application/rss+xml" title="James Aworo" href="/rss.xml" />
     <title>{pageTitle}</title>
-    <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', savedTheme ? savedTheme === 'dark' : prefersDark);
-    </script>
+    <script is:inline src="/theme-init.js"></script>
   </head>
   <body>
     <div class="shell min-h-screen flex flex-col">
@@ -37,19 +33,6 @@ const pageTitle = title === 'James Aworo — Software Engineer' ? title : `${tit
       <main class="grow"><slot /></main>
       <Footer />
     </div>
-    <script>
-      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-      const updateLabel = () => {
-        if (!themeButton) return;
-        const dark = document.documentElement.classList.contains('dark');
-        themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-      };
-      themeButton?.addEventListener('click', () => {
-        const dark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-        updateLabel();
-      });
-      updateLabel();
-    </script>
+    <script is:inline src="/theme-toggle.js"></script>
   </body>
 </html>
